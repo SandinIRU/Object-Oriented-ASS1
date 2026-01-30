@@ -1,0 +1,16 @@
+Apr 19, 2025 11:35:15 AM edu.curtin.app.App buildCity
+INFO: Building city using strategy: Random
+Apr 19, 2025 11:35:26 AM edu.curtin.app.App configure
+INFO: Configure the city building strategy:
+Apr 19, 2025 11:35:27 AM edu.curtin.app.App configure
+INFO: Strategy set to Central.
+Apr 19, 2025 11:35:29 AM edu.curtin.app.App buildCity
+INFO: Building city using strategy: Central
+Apr 19, 2025 11:35:32 AM edu.curtin.app.App configure
+INFO: Configure the city building strategy:
+Apr 19, 2025 11:35:33 AM edu.curtin.app.App configure
+INFO: Strategy set to Uniform.
+Apr 19, 2025 11:35:34 AM edu.curtin.app.App buildCity
+INFO: Building city using strategy: Uniform
+Apr 19, 2025 11:51:22 AM edu.curtin.app.App main
+INFO: Exiting...

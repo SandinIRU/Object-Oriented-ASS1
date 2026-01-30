@@ -1,0 +1,21 @@
+Apr 18, 2025 9:24:52 PM edu.curtin.app.App configure
+INFO: Configure the city building strategy:
+Apr 18, 2025 9:24:54 PM edu.curtin.app.App configure
+INFO: Strategy set to Random.
+Apr 18, 2025 9:24:59 PM edu.curtin.app.App buildCity
+INFO: Building city using strategy: Random
+Apr 18, 2025 9:25:01 PM edu.curtin.app.App configure
+INFO: Configure the city building strategy:
+Apr 18, 2025 9:25:04 PM edu.curtin.app.App configure
+INFO: Strategy set to Central.
+Apr 18, 2025 9:25:05 PM edu.curtin.app.App buildCity
+INFO: Building city using strategy: Central
+Apr 19, 2025 11:51:32 AM java.lang.Shutdown logRuntimeExit
+FINE: Runtime.exit() called with status: 143
+java.lang.Throwable: Runtime.exit(143)
+	at java.base/java.lang.Shutdown.logRuntimeExit(Shutdown.java:179)
+	at java.base/java.lang.Shutdown.exit(Shutdown.java:160)
+	at java.base/java.lang.Terminator$1.handle(Terminator.java:51)
+	at java.base/jdk.internal.misc.Signal$1.run(Signal.java:218)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+

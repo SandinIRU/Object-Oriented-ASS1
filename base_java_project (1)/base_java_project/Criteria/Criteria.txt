@@ -1,0 +1,61 @@
+criteria.txt
+============
+
+(a) File Loading and Validation
+-------------------------------
+The program accepts a grid data file as a command-line argument. Before loading the file into memory, the application performs a series of validations to ensure data integrity. These checks include verifying dimensions, presence of required zoning attributes, correct flood risk and height limit values, valid terrain and heritage values, and ensuring the grid is not empty or malformed. If any of these conditions fail, the program prints an appropriate "invalid: <error_type>" message and terminates before continuing.
+
+(b) Grid Representation and Parsing
+-----------------------------------
+The `CityGrid` class represents the grid using a 2D array of `GridSquare` objects. Each `GridSquare` stores terrain type and zoning rules (e.g., flood risk, contamination, heritage, height limit). The `loadGridFromFile()` method reads the grid from the input file and parses each line into the appropriate attributes. If an invalid format is encountered, exceptions are thrown or logged, and the user is informed.
+
+(c) Input Handling
+------------------
+All numeric and string inputs from the user are handled using custom methods `getIntInput()` and `getStringInput()` which validate the inputs and loop until a valid input is received. This prevents the program from crashing due to unexpected user input. Prompts are user-friendly, and informative error messages are shown when invalid values are entered.
+
+(d) Build Options
+-----------------
+The application allows the user to either build a single structure by inputting location and details, or build the entire city using a chosen strategy. The build options ensure that grid boundaries are respected and use zoning constraints during decision-making. The menu also supports switching strategies before building.
+
+(e) Design Pattern Use – Strategy and Template Method
+------------------------------------------------------
+The **Strategy** pattern is used to encapsulate different ways of building a city. The `BuildStrategy` interface defines a `build()` method, which is implemented by:
+- `RandomStrategy`: Builds structures using randomized parameters.
+- `UniformStrategy`: Uses uniform parameters provided by the user.
+- `CentralStrategy`: Calculates floors and materials based on distance from the center.
+
+The strategy can be changed at runtime through the `configure()` menu. This allows for flexible and extensible city-building logic without modifying the main application logic. Each strategy class focuses solely on how decisions for building are made, decoupling it from the rest of the system.
+
+Although the Template Method pattern is not explicitly used in a superclass, the structure of the program ensures a common build process where only the details (strategy logic) vary. This gives a "template-like" behavior at the architectural level without requiring an abstract superclass.
+
+(f) Design Pattern Use – Decorator
+----------------------------------
+The **Decorator** pattern is used to apply zoning constraints and cost modifications dynamically. All structures implement the `Structure` interface, and the base structure is wrapped in decorators depending on the zoning rules:
+- `FloodRiskDecorator` increases cost and enforces a minimum number of floors.
+- `HeightLimitDecorator` enforces a maximum height.
+- `ContaminationDecorator` increases cost.
+- `HeritageDecorator` enforces a material requirement.
+
+This design allows rules to be stacked dynamically based on the content of the zoning string. It avoids hardcoding rule logic into a monolithic structure class and provides a scalable and flexible way to apply conditions independently. The decorators are applied in the order parsed from the zoning rules, and each decorator checks its own rules before deferring to the base or next decorator.
+
+(g) Build Validation and Error Reporting
+----------------------------------------
+Each attempted structure build goes through validation logic based on the applied decorators. If any rule fails, `canBuild()` returns false and `getReasonIfNotAllowed()` provides a descriptive message. This feedback is shown to the user clearly during structure building. Invalid user actions or values are always handled gracefully with helpful feedback.
+
+(h) Usability and Output
+------------------------
+The program uses a simple menu-based system. The user is guided through options, and output includes:
+- Clear grid visualizations with `X` for built structures.
+- Descriptive messages about success/failure of each build.
+- Total cost and total number of structures built.
+- Informative error and logging messages when issues occur.
+All interaction is kept in the terminal, making the program straightforward to test and use.
+
+(i) Code Structure and Documentation
+------------------------------------
+Code is organized by package:
+- `edu.curtin.app` for the main application and grid classes.
+- `edu.curtin.decorator` for structure and rule implementations.
+- `edu.curtin.strategy` for different build strategies.
+Each class and method is named clearly, responsibilities are well-separated, and complex logic is modularized. Exception handling, input validation, and pattern implementation are all done in a clean, maintainable manner.
+
